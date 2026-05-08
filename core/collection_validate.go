@@ -116,6 +116,10 @@ func (validator *collectionValidator) run() error {
 			validation.By(validator.checkUniqueName),
 		),
 		validation.Field(
+			&validator.new.Description,
+			validation.Length(0, 50),
+		),
+		validation.Field(
 			&validator.new.Fields,
 			validation.By(validator.checkFieldDuplicates),
 			validation.By(validator.checkMinFields),

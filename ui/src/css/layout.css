@@ -517,6 +517,14 @@
                 text-overflow: ellipsis;
                 overflow: hidden;
             }
+            .collection-description {
+                flex-shrink: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: var(--smFontSize);
+                margin-left: 5px;
+            }
             .pin {
                 font-size: 0.8em;
                 margin-left: auto;

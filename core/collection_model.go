@@ -365,8 +365,9 @@ type baseCollection struct {
 	// with the collection type specific option before save.
 	RawOptions types.JSONRaw `db:"options" json:"-" xml:"-" form:"-"`
 
-	Name    string                  `db:"name" json:"name" form:"name"`
-	Type    string                  `db:"type" json:"type" form:"type"`
+	Name        string                  `db:"name" json:"name" form:"name"`
+	Description string                  `db:"description" json:"description" form:"description"`
+	Type        string                  `db:"type" json:"type" form:"type"`
 	Fields  FieldsList              `db:"fields" json:"fields" form:"fields"`
 	Indexes types.JSONArray[string] `db:"indexes" json:"indexes" form:"indexes"`
 	Created types.DateTime          `db:"created" json:"created"`
@@ -596,20 +597,21 @@ func (m Collection) String() string {
 // DBExport prepares and exports the current collection data for db persistence.
 func (m *Collection) DBExport(app App) (map[string]any, error) {
 	result := map[string]any{
-		"id":         m.Id,
-		"type":       m.Type,
-		"listRule":   m.ListRule,
-		"viewRule":   m.ViewRule,
-		"createRule": m.CreateRule,
-		"updateRule": m.UpdateRule,
-		"deleteRule": m.DeleteRule,
-		"name":       m.Name,
-		"fields":     m.Fields,
-		"indexes":    m.Indexes,
-		"system":     m.System,
-		"created":    m.Created,
-		"updated":    m.Updated,
-		"options":    `{}`,
+		"id":          m.Id,
+		"type":        m.Type,
+		"listRule":    m.ListRule,
+		"viewRule":    m.ViewRule,
+		"createRule":  m.CreateRule,
+		"updateRule":  m.UpdateRule,
+		"deleteRule":  m.DeleteRule,
+		"name":        m.Name,
+		"description": m.Description,
+		"fields":      m.Fields,
+		"indexes":     m.Indexes,
+		"system":      m.System,
+		"created":     m.Created,
+		"updated":     m.Updated,
+		"options":     `{}`,
 	}
 
 	switch m.Type {

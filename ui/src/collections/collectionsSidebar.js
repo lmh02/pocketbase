@@ -226,7 +226,21 @@ function collectionItem(collection, data) {
             className: () => app.collectionTypes[collection.type]?.icon || app.utils.fallbackCollectionIcon,
             ariaHidden: true,
         }),
-        t.span({ className: "txt" }, () => collection.name),
+        t.span(
+            { className: "txt flex flex-gap-xs" },
+            t.span({ textContent: () => collection.name }),
+            () => {
+                if (!collection.description) {
+                    return;
+                }
+                return t.span(
+                    {
+                        className: "txt-hint collection-description",
+                        textContent: () => "(" + collection.description + ")",
+                    }
+                );
+            },
+        ),
         () => {
             if (
                 collection.type != "auth"

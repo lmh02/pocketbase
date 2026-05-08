@@ -202,10 +202,21 @@ export function pageCollections(route) {
                     t.div(null, "Collections"),
                     () => {
                         if (app.store.activeCollection?.name) {
-                            return t.div({
-                                title: app.store.activeCollection.name,
-                                textContent: app.store.activeCollection.name,
-                            });
+                            return t.div(
+                                { className: "flex flex-gap-xs flex-align-center" },
+                                t.span({
+                                    title: app.store.activeCollection.name,
+                                    textContent: app.store.activeCollection.name,
+                                }),
+                                () => {
+                                    if (app.store.activeCollection?.description) {
+                                        return t.span({
+                                            className: "txt-hint collection-description",
+                                            textContent: "(" + app.store.activeCollection.description + ")",
+                                        });
+                                    }
+                                },
+                            );
                         }
                     },
                 ),

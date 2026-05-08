@@ -482,6 +482,30 @@ function collectionUpsertModal(rawCollection, modalSettings) {
                             }),
                         ),
                         t.div(
+                            { className: "field" },
+                            t.label({
+                                htmlFor: uniqueId + "col_description",
+                                textContent: "Description",
+                            }),
+                            t.input({
+                                id: uniqueId + "col_description",
+                                type: "text",
+                                name: "description",
+                                spellcheck: false,
+                                placeholder: "Optional, max 15 characters",
+                                maxlength: 50,
+                                value: () => data.collection.description || "",
+                                oninput: (e) => {
+                                    const value = e.target.value;
+                                    if (value.length > 15) {
+                                        e.target.value = data.collection.description || "";
+                                        return;
+                                    }
+                                    data.collection.description = value;
+                                },
+                            }),
+                        ),
+                        t.div(
                             { className: "field addon" },
                             t.button(
                                 {
